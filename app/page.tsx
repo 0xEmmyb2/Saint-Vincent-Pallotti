@@ -6,6 +6,7 @@ import { Tile } from "@/components/icon";
 import { LevelPanel } from "@/components/level-panel";
 import { AnnouncementList, PostCard } from "@/components/news";
 import { RollingLevel } from "@/components/rolling-level";
+import { SchoolDesk } from "@/components/school-desk";
 import { Slideshow } from "@/components/slideshow";
 import { getAnnouncements, posts } from "@/content/news";
 import { levels, media, showcase } from "@/content/school";
@@ -22,6 +23,7 @@ export default async function Home() {
     <>
       <div className="rails">
         <section className="hero wrap">
+          <SchoolDesk />
           <Link href="/#results" className="badge"><Tile name="results" color="#1a5fd0" size={24} />25th in Rwanda at O-Level, 2023/24</Link>
           <h1>
             A place for every child
