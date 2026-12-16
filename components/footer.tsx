@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Crest } from "@/components/logo";
-import { levels, school } from "@/content/school";
+import { WhatsAppIcon } from "@/components/reach";
+import { levels, school, telHref, whatsappHref } from "@/content/school";
 
 const columns = [
   { title: "Education", links: levels.map((l) => ({ label: l.name, href: `/academics/${l.slug}` })) },
@@ -12,7 +13,8 @@ const columns = [
       { label: "Register a student", href: "/register" },
       { label: "Fees", href: "/fees" },
       { label: "Contact us", href: "/contact" },
-      ...(school.phone ? [{ label: school.phone, href: `tel:${school.phone.replace(/\s/g, "")}` }] : []),
+      { label: `Call ${school.phone}`, href: telHref },
+      { label: "WhatsApp", href: whatsappHref },
       ...(school.email ? [{ label: school.email, href: `mailto:${school.email}` }] : []),
     ],
   },
@@ -37,8 +39,11 @@ export function Footer() {
           </nav>
         </div>
         <div className="footer-bar">
-          <p>© {school.name}, Masaka. Photos: Nibishaka J. Baptiste and Pacis TV Rwanda, via the Pallottine Missionary Sisters; Fondation Amani.</p>
-          <Link href="/register" className="btn btn-dark">Register</Link>
+          <p>© Saint Vincent Pallotti</p>
+          <p>
+            Built by CYUBAHIRO Emmy
+            <a href="https://wa.me/250789744198" target="_blank" rel="noopener"><WhatsAppIcon />WhatsApp 0789 744 198</a>
+          </p>
         </div>
       </div>
     </footer>

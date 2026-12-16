@@ -3,6 +3,11 @@
  * photos and videos, levels, fees, staff and contact details.
  */
 
+/** The same number with the country code, for the Call and WhatsApp buttons. */
+const number = "250788471735";
+export const telHref = `tel:+${number}`;
+export const whatsappHref = `https://wa.me/${number}?text=${encodeURIComponent("Hello, I have a question about Saint Vincent Pallotti School.")}`;
+
 export const school = {
   name: "Saint Vincent Pallotti School",
   motto: "Striving Beyond",
@@ -10,7 +15,7 @@ export const school = {
   // The live web address, for example "https://example.rw". Needed for link previews on WhatsApp and Facebook.
   website: "",
   // Leave empty until confirmed. Empty values are not shown on the site.
-  phone: "",
+  phone: "0788 471 735",
   email: "",
   instagram: "https://www.instagram.com/saintvincentpallottimasaka/",
   facebook: "https://www.facebook.com/SaintVincentPallottiNurserySchoolMasaka/",

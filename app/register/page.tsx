@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Reach } from "@/components/reach";
 import { registrationFeeText } from "@/content/school";
 import { RegisterForm } from "./form";
 
@@ -25,6 +26,7 @@ export default function RegisterPage() {
             <p>{registrationFeeText}. Paid once to the school, not on this website. <strong>It is not refunded.</strong></p>
           </div>
           <p><Link href="/fees">See the fees</Link></p>
+          <div className="reg-help"><h2>Need help?</h2><Reach /></div>
         </div>
         <Suspense fallback={<div className="form form-loading" />}>
           <RegisterForm />

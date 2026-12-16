@@ -1,8 +1,10 @@
 "use server";
 
+import { after } from "next/server";
 import { contactTopics } from "@/content/school";
 import { saveMessage, type Message } from "@/lib/applications";
 import { emailOk, field, phoneOk } from "@/lib/form";
+import { messageEmail, queueEmail, sendOutbox } from "@/lib/mail";
 
 export type ContactState = { attempt: number; sent?: string; problem?: string; errors?: Partial<Record<keyof Message, string>>; values?: Message };
 
@@ -21,13 +23,15 @@ export async function sendMessage(prev: ContactState, form: FormData): Promise<C
   if (Object.keys(errors).length) return { attempt, errors, values: m };
 
   // Hidden field that only automated spam fills in.
-  if (field(form, "website")) return { attempt, problem: "The message could not be sent. Please contact the school on social media.", values: m };
+  if (field(form, "website")) return { attempt, problem: "The message could not be sent. Please call or WhatsApp the school.", values: m };
 
   try {
     saveMessage(m);
-    return { attempt, sent: m.name };
   } catch (e) {
     console.error("Saving message failed", e);
-    return { attempt, problem: "We couldn't save your message, so nothing was sent. Please try again.", values: m };
+    return { attempt, problem: "We couldn't save your message, so nothing was sent. Please try again, or call the school.", values: m };
   }
+  queueEmail(messageEmail(m));
+  after(sendOutbox);
+  return { attempt, sent: m.name };
 }

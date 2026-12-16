@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Reach } from "@/components/reach";
 import { school } from "@/content/school";
 import { ContactForm } from "./form";
 
@@ -22,10 +23,10 @@ export default function ContactPage() {
         <div className="wrap register-grid">
           <div className="register-side">
             <h1>Contact us</h1>
-            <p className="lead">Ask a question or arrange a day to see the school.</p>
+            <p className="lead">Ask a question or arrange a day to see the school. Call, WhatsApp or use the form.</p>
+            <Reach />
             <dl className="reach">
               <div><dt>Where we are</dt><dd>{school.place}<br /><a href={map}>Find us on Google Maps</a></dd></div>
-              {school.phone && <div><dt>Phone</dt><dd><a href={`tel:${school.phone.replace(/\s/g, "")}`}>{school.phone}</a></dd></div>}
               {school.email && <div><dt>Email</dt><dd><a href={`mailto:${school.email}`}>{school.email}</a></dd></div>}
               <div><dt>Social media</dt><dd><a href={school.instagram}>Instagram</a><br /><a href={school.facebook}>Facebook</a></dd></div>
             </dl>

@@ -1,8 +1,10 @@
 "use server";
 
+import { after } from "next/server";
 import { entryPoints, startTerms } from "@/content/school";
 import { saveApplication, type Application } from "@/lib/applications";
 import { dateOk, emailOk, field as text, phoneOk } from "@/lib/form";
+import { applicationEmail, queueEmail, sendOutbox } from "@/lib/mail";
 
 export type RegisterState = {
   attempt: number;
@@ -46,10 +48,14 @@ export async function register(prev: RegisterState, form: FormData): Promise<Reg
   // Hidden field that only automated spam fills in.
   if (text(form, "website")) return { attempt, problem: "The form could not be sent. Please contact the school.", values: a };
 
+  let reference: string;
   try {
-    return { attempt, reference: saveApplication(a), student: a.firstName };
+    reference = saveApplication(a);
   } catch (e) {
     console.error("Saving application failed", e);
-    return { attempt, problem: "We couldn't save the application. Nothing was sent. Please try again, or message the school.", values: a };
+    return { attempt, problem: "We couldn't save the application. Nothing was sent. Please try again, or call the school.", values: a };
   }
+  queueEmail(applicationEmail(a, reference));
+  after(sendOutbox);
+  return { attempt, reference, student: a.firstName };
 }

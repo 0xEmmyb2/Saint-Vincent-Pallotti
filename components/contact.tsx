@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reach } from "@/components/reach";
 
 export function Contact() {
   return (
@@ -10,6 +11,7 @@ export function Contact() {
           <Link className="btn btn-primary" href="/register">Register a student</Link>
           <Link className="btn" href="/contact">Contact us</Link>
         </div>
+        <Reach />
       </div>
     </section>
   );
