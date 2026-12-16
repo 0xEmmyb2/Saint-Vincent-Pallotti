@@ -1,6 +1,6 @@
 import { ExerciseBook } from "@/components/exercise-book";
 
-/** Beside the headline on wide screens: schoolbooks, and an exercise book that writes itself. */
+/** Beside the headline on wide screens, under the buttons on small ones: schoolbooks, and an exercise book that writes itself. */
 const books = [
   { title: "Science", x: 40, y: 22, w: 152, h: 34, cover: "#dfe7f2", ink: "#0b2c63" },
   { title: "Kinyarwanda", x: 16, y: 56, w: 192, h: 40, cover: "#1a5fd0", ink: "#fff" },

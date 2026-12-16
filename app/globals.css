@@ -240,12 +240,15 @@ tbody th { font-weight: 600; }
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 4px 16px 4px 5px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font-size: 0.97rem; font-weight: 500; }
 .badge:hover { border-color: #b4bac5; }
 .hero h1 { margin-top: 22px; font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.12; }
-/* Books and a pen beside the headline, only where there is room */
-.desk { display: none; }
-@media (min-width: 1140px) {
-  .desk { display: block; }
-  .desk-books { position: absolute; left: 0; bottom: 70px; width: clamp(190px, 16vw, 230px); overflow: visible; }
-  .desk-books text { font: 600 14px var(--font-inter), system-ui, sans-serif; }
+/* Books and a pen: beside the headline on wide screens, in a row under the buttons on smaller ones */
+.desk-books { position: absolute; left: 0; bottom: 70px; width: clamp(190px, 16vw, 230px); overflow: visible; }
+.desk-books text { font: 600 14px var(--font-inter), system-ui, sans-serif; }
+@media (max-width: 1139px) {
+  .hero { display: flex; flex-direction: column; align-items: center; }
+  .desk { order: 1; display: flex; align-items: flex-end; justify-content: center; gap: clamp(26px, 8vw, 72px); margin-top: 36px; }
+  .desk > .desk-books { position: static; width: clamp(126px, 36vw, 210px); }
+  /* The space on the right is for the pen, which rests beside the page. */
+  .desk > .book { position: relative; right: auto; bottom: auto; width: clamp(118px, 33vw, 170px); margin-right: clamp(40px, 12vw, 64px); }
 }
 .book { position: absolute; right: 46px; bottom: 72px; width: clamp(146px, 12.4vw, 178px); aspect-ratio: 176 / 184; rotate: 5deg; perspective: 900px; border-radius: 6px; }
 .book::before { content: ""; position: absolute; inset: 5px -5px -7px -10px; border-radius: 9px; background: var(--navy); }

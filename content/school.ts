@@ -42,6 +42,7 @@ export const media = {
   kindergarten: { type: "image", src: "/media/kindergarten.webp", alt: "Kindergarten children in blue uniforms and paper star hats dancing with a teacher and a Pallottine Sister", focus: "75% 50%" },
   specialNeeds: { type: "image", src: "/media/special-needs.webp", alt: "A smiling child on crutches outside the school with a Pallottine Sister and two other adults", focus: "50% 30%" },
   workshop: { type: "image", src: "/media/tvet-workshop.webp", alt: "Rows of sewing machines in the tailoring workshop, with trainees at the cutting table", focus: "60% 50%" },
+  cambridge: { type: "image", src: "/media/cambridge.webp", alt: "A class of pupils in navy uniform laughing and waving together in front of the whiteboard", focus: "45% 50%" },
 } satisfies Record<string, Photo>;
 
 /* ---------- Education levels ---------- */
@@ -172,6 +173,7 @@ export const levels: Level[] = [
       { title: "Wider learning", text: "Projects, computing and the creative subjects." },
     ],
     next: "Ask admissions which Cambridge stages are open for the coming year.",
+    photo: media.cambridge,
     color: "#0d47a6",
   },
   {
@@ -196,27 +198,29 @@ export const levels: Level[] = [
 ];
 
 /* ---------- Fees ----------
-   DRAFT AMOUNTS. They are examples, not the school's real fees.
-   Put in the real figures, then set feesConfirmed to true to remove
-   the "draft" notices from the site.                                  */
-export const feesConfirmed: boolean = false;
+   Put each real amount in RWF, for example amount: 100_000.
+   While an amount is null the site shows XXXXXX. The "not announced yet"
+   note goes away by itself once every amount is filled in.            */
+export const formatRwf = (amount: number | null) => `RWF ${amount === null ? "XXXXXX" : amount.toLocaleString("en-US")}`;
 export const termsPerYear = 3;
 
-export type Fee = { slug: string; amount: number; per: "term" | "programme"; includes: string[] };
+export type Fee = { slug: string; amount: number | null; per: "term" | "programme"; includes: string[] };
 
 export const fees: Fee[] = [
-  { slug: "daycare", amount: 120_000, per: "term", includes: ["Daily care", "Play and learning materials", "Rest time"] },
-  { slug: "kindergarten", amount: 140_000, per: "term", includes: ["Tuition", "Art and play materials", "Outdoor play"] },
-  { slug: "primary", amount: 180_000, per: "term", includes: ["Tuition", "Exercise books", "Sport and clubs"] },
-  { slug: "secondary", amount: 250_000, per: "term", includes: ["Tuition", "Laboratory and ICT use", "Exam preparation"] },
-  { slug: "cambridge", amount: 650_000, per: "term", includes: ["Tuition in English", "Course materials", "Progress tests"] },
-  { slug: "special-needs", amount: 220_000, per: "term", includes: ["First assessment", "Individual plan", "Family reviews"] },
-  { slug: "tvet", amount: 150_000, per: "programme", includes: ["Workshop training", "Practice materials", "End-of-course certificate"] },
+  { slug: "daycare", amount: null, per: "term", includes: ["Daily care", "Play and learning materials", "Rest time"] },
+  { slug: "kindergarten", amount: null, per: "term", includes: ["Tuition", "Art and play materials", "Outdoor play"] },
+  { slug: "primary", amount: null, per: "term", includes: ["Tuition", "Exercise books", "Sport and clubs"] },
+  { slug: "secondary", amount: null, per: "term", includes: ["Tuition", "Laboratory and ICT use", "Exam preparation"] },
+  { slug: "cambridge", amount: null, per: "term", includes: ["Tuition in English", "Course materials", "Progress tests"] },
+  { slug: "special-needs", amount: null, per: "term", includes: ["First assessment", "Individual plan", "Family reviews"] },
+  { slug: "tvet", amount: null, per: "programme", includes: ["Workshop training", "Practice materials", "End-of-course certificate"] },
 ];
 
-/** Registration fee in RWF, for example 10_000. Leave null until the school confirms it. It is never refunded. */
+/** Registration fee in RWF, for example 10_000. While it is null the site shows XXXXXX. It is never refunded. */
 export const registrationFee: number | null = null;
-export const registrationFeeText = registrationFee === null ? "Amount to be confirmed" : `RWF ${(registrationFee as number).toLocaleString("en-US")}`;
+export const registrationFeeText = formatRwf(registrationFee);
+
+export const feesConfirmed = registrationFee !== null && fees.every((f) => f.amount !== null);
 
 export const extras: { item: string; note: string }[] = [
   { item: "Registration fee", note: `${registrationFeeText}. Paid once for each student and not refunded` },
@@ -339,7 +343,7 @@ export const showcase: ShowCard[] = [
   { title: "Learn the trade by doing it", tag: "TVET", href: "/academics/tvet", slides: [media.workshop, media.hair] },
   { title: "in Rwanda at O-Level, 2023/24", big: "25th", tag: "Secondary", href: "/academics/secondary", slides: [], color: "#0b2c63" },
   { title: "A campus built to grow", tag: "Our school", href: "/#story", slides: [media.campus, media.ceremony] },
-  { title: "curriculum, taught in English", big: "Global", tag: "Cambridge", href: "/academics/cambridge", slides: [], color: "#0d47a6" },
+  { title: "A global curriculum, taught in English", tag: "Cambridge", href: "/academics/cambridge", slides: [media.cambridge] },
   { title: "Faith at the centre", tag: "School life", href: "/#story", slides: [media.mass] },
   { title: "From our kitchen to the table", tag: "TVET", href: "/academics/tvet", slides: [media.catering] },
   { title: "A plan made around each child", tag: "Special needs", href: "/academics/special-needs", slides: [media.specialNeeds] },

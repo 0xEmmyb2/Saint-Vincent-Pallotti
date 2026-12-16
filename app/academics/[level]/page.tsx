@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contact } from "@/components/contact";
-import { fees, feesConfirmed, levels, registrationFeeText } from "@/content/school";
+import { fees, formatRwf, levels, registrationFeeText } from "@/content/school";
 
 export function generateStaticParams() {
   return levels.map((l) => ({ level: l.slug }));
@@ -54,10 +54,9 @@ export default async function LevelPage({ params }: PageProps<"/academics/[level
               <div>
                 <h3>Fees</h3>
                 <p>
-                  RWF {fee.amount.toLocaleString("en-US")} {fee.per === "term" ? "per term" : "for the programme"}
-                  {!feesConfirmed && " (draft, to be confirmed by the school)"}. <Link href="/fees">All fees</Link>
+                  {formatRwf(fee.amount)} {fee.per === "term" ? "per term" : "for the programme"}. <Link href="/fees">All fees</Link>
                 </p>
-                <p>Registration fee: {registrationFeeText.replace("Amount to", "to")}. Paid once and not refunded.</p>
+                <p>Registration fee: {registrationFeeText}. Paid once and not refunded.</p>
               </div>
             )}
           </div>

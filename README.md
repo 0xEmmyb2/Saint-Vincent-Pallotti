@@ -30,7 +30,7 @@ Run `npm run mail-test` to check it, then restart the site. Emails that cannot b
 sent wait in the database and are tried again every 10 minutes.
 
 ## Before going live
-1. Put the real amounts in `registrationFee` and `fees`, then set `feesConfirmed = true`.
+1. Put the real amounts in `registrationFee` and `fees`. The site shows XXXXXX for any amount still set to `null`.
 2. Correct the staff roles and add names and photos.
 3. Add the school email and website address in `content/school.ts`.
 4. Confirm permission to use the photos, especially those showing children.
