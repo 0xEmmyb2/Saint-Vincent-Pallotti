@@ -30,7 +30,7 @@ export default async function Home() {
             <span className="sr-only"> in daycare, kindergarten, primary, secondary, special needs, Cambridge and TVET</span>
             <span className="hero-line" aria-hidden>in <RollingLevel /></span>
           </h1>
-          <p>One Catholic school in Masaka, Kigali, run by the Pallottine Missionary Sisters, from daycare to TVET.</p>
+          <p className="hero-mission">Guided by the Pallottine Missionary Sisters&apos; call to revive faith and rekindle love, we help every child, from daycare to TVET, grow in knowledge, faith and character, ready to strive beyond and serve others.</p>
           <div className="actions">
             <Link href="/register" className="btn btn-primary">Register a student</Link>
             <Link href="/contact" className="btn">Plan a visit</Link>
