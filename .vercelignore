@@ -1,0 +1,4 @@
+# Never upload these from this computer with `vercel deploy`.
+/data/
+/photos-original/
+.env*
