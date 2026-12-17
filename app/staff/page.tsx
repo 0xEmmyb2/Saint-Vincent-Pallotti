@@ -44,7 +44,7 @@ export default function StaffPage() {
             <p className="lead">Meet the management team, then find the teachers for each level.</p>
           </div>
           <div className="photo">
-            <Image src={media.team.src} alt={media.team.alt} fill preload sizes="(max-width: 1000px) 100vw, 560px" style={{ objectPosition: "50% 38%" }} />
+            <Image src={media.graduation.src} alt={media.graduation.alt} fill preload sizes="(max-width: 1000px) 100vw, 560px" style={{ objectPosition: media.graduation.focus }} />
           </div>
         </div>
       </section>

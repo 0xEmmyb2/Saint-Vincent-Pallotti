@@ -37,7 +37,8 @@ export const media = {
   catering: { type: "image", src: "/media/VET-school-1.jpg", alt: "Vocational trainees presenting dishes they prepared", focus: "62% 50%" },
   hair: { type: "image", src: "/media/VET-school-2.jpg", alt: "Hairdressing trainees practising braiding", focus: "50% 50%" },
   tailoring: { type: "image", src: "/media/VET-school-3.jpg", alt: "Trainees at sewing machines in the tailoring workshop", focus: "45% 50%" },
-  team: { type: "image", src: "/media/VET-school-4.jpg", alt: "Four adults, including a Pallottine Sister, standing on the school grounds", focus: "50% 50%" },
+  graduation: { type: "image", src: "/media/graduation.webp", alt: "Young graduates in caps and gowns lined up on the steps with their teachers on graduation day", focus: "50% 70%" },
+  graduationTall: { type: "image", src: "/media/graduation-tall.webp", alt: "Young graduates in caps and gowns lined up on the steps with their teachers on graduation day", focus: "50% 50%" },
   daycare: { type: "image", src: "/media/daycare.webp", alt: "Two young children threading beads at a blue table in the daycare room", focus: "50% 46%" },
   kindergarten: { type: "image", src: "/media/kindergarten.webp", alt: "Kindergarten children in blue uniforms and paper star hats dancing with a teacher and a Pallottine Sister", focus: "75% 50%" },
   specialNeeds: { type: "image", src: "/media/special-needs.webp", alt: "A smiling child on crutches outside the school with a Pallottine Sister and two other adults", focus: "50% 30%" },
@@ -348,5 +349,5 @@ export const showcase: ShowCard[] = [
   { title: "From our kitchen to the table", tag: "TVET", href: "/academics/tvet", slides: [media.catering] },
   { title: "A plan made around each child", tag: "Special needs", href: "/academics/special-needs", slides: [media.specialNeeds] },
   { title: "Small hands, big discoveries", tag: "Daycare", href: "/academics/daycare", slides: [media.daycare] },
-  { title: "Get to know us", tag: "Staff", href: "/staff", slides: [media.team] },
+  { title: "Caps on, ready for the next step", tag: "Graduation day", href: "/staff", slides: [media.graduationTall] },
 ];
