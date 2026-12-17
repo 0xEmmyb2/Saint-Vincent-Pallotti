@@ -26,12 +26,12 @@ export async function sendMessage(prev: ContactState, form: FormData): Promise<C
   if (field(form, "website")) return { attempt, problem: "The message could not be sent. Please call or WhatsApp the school.", values: m };
 
   try {
-    saveMessage(m);
+    await saveMessage(m);
   } catch (e) {
     console.error("Saving message failed", e);
     return { attempt, problem: "We couldn't save your message, so nothing was sent. Please try again, or call the school.", values: m };
   }
-  queueEmail(messageEmail(m));
+  await queueEmail(messageEmail(m));
   after(sendOutbox);
   return { attempt, sent: m.name };
 }

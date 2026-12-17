@@ -72,12 +72,11 @@ export const applicationEmail = (a: Application, reference: string): Email => ({
 });
 
 /** Puts an email in the outbox. Never throws: the form itself is already saved. */
-export function queueEmail(email: Email) {
+export async function queueEmail(email: Email) {
   try {
     const text = `${email.title}\n\n${email.rows.map(([k, v]) => `${k}: ${v}`).join("\n")}`;
-    database()
-      .prepare("INSERT INTO outbox (subject, text, html, reply_to) VALUES (?,?,?,?)")
-      .run(email.subject, text, html(email), email.replyTo);
+    const run = await database();
+    await run("INSERT INTO outbox (subject, text, html, reply_to) VALUES ($1,$2,$3,$4)", [email.subject, text, html(email), email.replyTo]);
   } catch (e) {
     console.error("Queueing email failed", e);
   }
@@ -96,11 +95,12 @@ export function sendOutbox() {
 
 async function deliver() {
   const { MAIL_USER: user, MAIL_PASS: pass, MAIL_TO: to } = process.env;
-  const next = database().prepare("SELECT id, subject, text, html, reply_to FROM outbox ORDER BY id LIMIT 1");
-  let row = next.get();
+  const run = await database();
+  const next = async () => (await run("SELECT id, subject, text, html, reply_to FROM outbox ORDER BY id LIMIT 1"))[0];
+  let row = await next();
   if (!row) return;
   if (!user || !pass || !to) {
-    console.warn("Emails are waiting: set MAIL_USER, MAIL_PASS and MAIL_TO in .env.local.");
+    console.warn("Emails are waiting: set MAIL_USER, MAIL_PASS and MAIL_TO (in .env.local, or in Vercel's Environment Variables).");
     return;
   }
   const port = Number(process.env.MAIL_PORT || 465);
@@ -116,7 +116,7 @@ async function deliver() {
       subject: String(row.subject), text: String(row.text), html: String(row.html),
       ...(row.reply_to ? { replyTo: String(row.reply_to) } : {}),
     });
-    database().prepare("DELETE FROM outbox WHERE id = ?").run(row.id);
-    row = next.get();
+    await run("DELETE FROM outbox WHERE id = $1", [row.id]);
+    row = await next();
   }
 }

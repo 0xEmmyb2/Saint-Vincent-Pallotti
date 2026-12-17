@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "applications": "node scripts/applications.mjs",
-    "messages": "node scripts/applications.mjs messages",
+    "applications": "node --env-file-if-exists=.env.local scripts/applications.mjs",
+    "messages": "node --env-file-if-exists=.env.local scripts/applications.mjs messages",
     "mail-test": "node --env-file=.env.local scripts/mail-test.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "next": "16.5.2",
     "nodemailer": "^10.6.7",
     "react": "19.3.1",

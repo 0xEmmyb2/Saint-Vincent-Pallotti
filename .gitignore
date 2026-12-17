@@ -42,3 +42,6 @@ next-env.d.ts
 
 # student applications (private)
 /data/
+
+.vercel
+.env*
