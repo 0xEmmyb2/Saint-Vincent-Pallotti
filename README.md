@@ -10,17 +10,21 @@ Next.js website. Run `npm run dev`, then open http://localhost:3000.
 - `photos-original`: the untouched photos the school supplied (not published)
 
 ## Student applications and messages
-The form at `/register` saves to `data/applications.db` on the computer running the site.
-Run `npm run applications` to list them and create `data/applications.csv` for Excel.
-Messages from `/contact` are saved in the same place: run `npm run messages`.
-Each one is also emailed to the address in `MAIL_TO`.
-This folder holds children's personal details. Keep it private and backed up; git ignores it.
+Registrations from `/register` and messages from `/contact` are saved in a database and
+each one is also emailed to the address in `MAIL_TO`.
 
-Hosts without a permanent disk (such as Vercel) will not keep this file. Before
-deploying there, connect a hosted database in `lib/applications.ts`.
+- **Live site (Vercel):** the Neon database `svp-forms`, connected to the Vercel project.
+  Vercel sets `DATABASE_URL` for it. Open it from Vercel: Storage → svp-forms.
+- **On a computer without `DATABASE_URL`:** the file `data/applications.db`.
+
+Run `npm run applications` or `npm run messages` to list them and create a CSV for Excel
+in `data/`. They read the database named in `.env.local`. After `vercel env pull` that is
+the live Neon database, and so is `npm run dev`: test entries you send locally land there.
+This data holds children's personal details. Keep it private; git ignores `data/` and `.env*`.
 
 ## Email
-Settings are in `.env.local` (private, ignored by git):
+Settings are in `.env.local` (private, ignored by git) and, for the live site, in Vercel under
+Settings → Environment Variables:
 - `MAIL_TO`: who receives messages and registrations
 - `MAIL_USER`: the Gmail account that sends them
 - `MAIL_PASS`: a Google App Password for that account, not its normal password.
