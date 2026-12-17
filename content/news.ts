@@ -83,7 +83,7 @@ export const posts: Post[] = [
   },
   {
     slug: "new-building-blessed",
-    title: "A new building with room for 1,200 students",
+    title: "A new building with room for 1,800 students",
     date: "2022-10-12",
     topic: "School life",
     summary: "Antoine Cardinal Kambanda blessed the new school building in a day of Mass, music and thanks.",
@@ -92,7 +92,7 @@ export const posts: Post[] = [
       "On Wednesday 12 October 2022 the school celebrated the blessing and official opening of its new building.",
       "Antoine Cardinal Kambanda presided at Mass, joined by priests from Masaka parish and the Pallottine Fathers. Local authorities and a representative of the Ministry of Education also took part.",
       "## A day for the students",
-      "Pupils shared their talents in front of their teachers, families and guests. With the new classrooms, the school can welcome up to 1,200 students.",
+      "Pupils shared their talents in front of their teachers, families and guests. With the new classrooms, the school can welcome up to 1,800 students.",
       "The Sisters thanked the benefactors whose support made the building possible.",
     ],
     source: { label: "Pallottine Missionary Sisters", href: "https://www.pallottinemissionaries.com/st-vincent-pallotti-school-can-accept-now-1200-students/" },

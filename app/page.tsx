@@ -113,7 +113,7 @@ export default async function Home() {
             <p>
               The Pallottine Missionary Sisters have served in Rwanda since
               1977. On 12 October 2022, Antoine Cardinal Kambanda blessed the
-              new school building, which made room for 1,200 students.
+              new school building, which made room for 1,800 students.
             </p>
             <p>
               Saint Vincent Pallotti believed everyone is called to serve. That
